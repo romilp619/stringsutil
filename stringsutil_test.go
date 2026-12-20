@@ -232,6 +232,16 @@ func TestIndexAt(t *testing.T) {
 	}
 }
 
+func TestIndexAtOutOfRange(t *testing.T) {
+	require.Equal(t, -1, IndexAt("abc", "a", 5))
+	require.Equal(t, -1, IndexAt("abc", "a", -1))
+	require.Equal(t, -1, IndexAt("abc", "", 4))
+	require.Equal(t, -1, IndexAt("", "a", 1))
+	// n == len(s) is a valid start position and keeps its existing behavior
+	require.Equal(t, -1, IndexAt("abc", "a", 3))
+	require.Equal(t, 3, IndexAt("abc", "", 3))
+}
+
 type splitanytest struct {
 	Splitset []string
 	Result   interface{}

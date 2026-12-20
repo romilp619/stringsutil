@@ -152,6 +152,9 @@ func EqualFoldAny(s string, ss ...string) bool {
 
 // IndexAt look for a substring starting at position x
 func IndexAt(s, sep string, n int) int {
+	if n < 0 || n > len(s) {
+		return -1
+	}
 	idx := strings.Index(s[n:], sep)
 	if idx > -1 {
 		idx += n
